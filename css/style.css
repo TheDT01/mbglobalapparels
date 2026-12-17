@@ -136,7 +136,7 @@ details p{padding:0 22px 18px;margin:0}
 
 /* Contact */
 .contact-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.contact-list li{display:grid;grid-template-columns:100px 1fr;gap:12px;color:var(--ink-2)}
+.contact-list li{display:grid;grid-template-columns:120px 1fr;gap:12px;color:var(--ink-2)}
 .contact-list span{font-weight:600;color:var(--ink)}
 .contact-list a{color:var(--accent-dark);font-weight:600}
 .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 12px 40px rgba(15,27,45,.07)}
@@ -192,6 +192,18 @@ details p{padding:0 22px 18px;margin:0}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;color:#fff;font-size:.85rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.65))}
 .panel-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:24px}
 @media (prefers-reduced-motion:reduce){.gallery img{transition:none}.gallery figure:hover img{transform:none}html{scroll-behavior:auto}}
+
+/* Core products, protection, WhatsApp */
+.core .prod h3{font-size:1.2rem}
+.core .prod p{font-size:.95rem}
+.also{margin-top:20px;padding:16px 20px;border:1px dashed #cfd5dd;border-radius:10px;background:#fff;color:var(--ink-2);font-size:.95rem}
+.protect b{display:block;margin-bottom:6px}
+.protect p{font-size:.9rem}
+.contact-list small{color:var(--ink-3);font-size:.85rem}
+.btn-wa{margin-top:24px;background:#1f9d55;color:#fff}
+.btn-wa:hover{background:#178246}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wa-float:hover{background:#178246}
 
 /* Responsive */
 @media (max-width:1040px){

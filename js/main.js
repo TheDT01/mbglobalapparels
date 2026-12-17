@@ -37,18 +37,50 @@
         return;
       }
       var f = form.elements;
-      var subject = "Quote request: " + f.product.value + " (" + f.company.value.trim() + ")";
-      var body =
-        "Name: " + f.name.value.trim() + "\n" +
-        "Company: " + f.company.value.trim() + "\n" +
-        "Email: " + f.email.value.trim() + "\n" +
-        "Country: " + f.country.value.trim() + "\n" +
-        "Product: " + f.product.value + "\n" +
-        "Quantity: " + f.qty.value.trim() + "\n\n" +
-        f.msg.value.trim() + "\n";
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var data = {
+        name: f.name.value.trim(),
+        company: f.company.value.trim(),
+        email: f.email.value.trim(),
+        country: f.country.value.trim(),
+        product: f.product.value,
+        quantity: f.qty.value.trim(),
+        details: f.msg.value.trim(),
+        _subject: "Quote request: " + f.product.value + " (" + f.company.value.trim() + ")",
+        _replyto: f.email.value.trim(),
+        _template: "table"
+      };
+      var btnEl = form.querySelector("button[type=submit]");
+      btnEl.disabled = true;
+      btnEl.textContent = "Sending…";
       note.classList.remove("error");
-      note.textContent = "Your email app should open now. If it doesn't, write to " + EMAIL + ".";
+
+      fetch("https://formsubmit.co/ajax/" + EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (String(res.success) !== "true") throw new Error(res.message || "failed");
+          form.reset();
+          btnEl.textContent = "Inquiry sent";
+          note.textContent = "Thank you. Your inquiry has been received and a merchandiser will reply within 48 business hours.";
+        })
+        .catch(function () {
+          btnEl.disabled = false;
+          btnEl.textContent = "Send inquiry";
+          note.classList.add("error");
+          note.innerHTML = "";
+          note.appendChild(document.createTextNode("Sorry, that didn't go through. Please email "));
+          var a = document.createElement("a");
+          a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(data._subject) +
+            "&body=" + encodeURIComponent(
+              "Name: " + data.name + "\nCompany: " + data.company + "\nEmail: " + data.email +
+              "\nCountry: " + data.country + "\nProduct: " + data.product + "\nQuantity: " + data.quantity + "\n\n" + data.details);
+          a.textContent = EMAIL;
+          note.appendChild(a);
+          note.appendChild(document.createTextNode(" or message us on WhatsApp."));
+        });
     });
   }
 

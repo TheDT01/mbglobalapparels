@@ -31,8 +31,11 @@ Then open http://localhost:3000
 
 ## Content notes
 
-- The quote form opens the visitor's email app pre-filled to
-  `info@mbglobalapparels.com` (set in `js/main.js`). No backend needed.
+- The quote form posts to FormSubmit (https://formsubmit.co), which emails
+  `info@mbglobalapparels.com` (set in `js/main.js`). The first submission sends
+  a one-time activation email to that inbox: click it, or inquiries won't be
+  delivered. If sending fails, the visitor is shown the email address instead.
+- WhatsApp buttons link to +880 1315-849244.
 - Trust content is deliberately limited to things the company can back up
   (process, inspection standard, documents, trade terms). Only add client
   names, testimonials, certifications or company stats once they are real
