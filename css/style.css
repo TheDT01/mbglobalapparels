@@ -164,7 +164,14 @@ details p{padding:0 22px 18px;margin:0}
 .exp-years span{display:block;margin-top:10px;font-weight:600;font-size:1.05rem}
 .brands-label{font-size:.85rem;font-weight:600;color:var(--ink);margin:24px 0 12px}
 .brands{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
-.brands li{border:1px solid var(--line);border-radius:8px;padding:12px 20px;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:var(--ink);background:var(--bg-alt)}
+.brands li{border:1px solid var(--line);border-radius:10px;height:72px;padding:0 22px;display:flex;align-items:center;justify-content:center;background:#fff;min-width:130px}
+.brands img{display:block;width:auto}
+.logo-hm{height:38px}
+.logo-walmart{height:28px}
+.wm{color:#111;line-height:1;white-space:nowrap;text-align:center}
+.wm-guess{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.45rem;letter-spacing:.14em}
+.wm-ny{font-weight:800;font-size:1.05rem;letter-spacing:.06em}
+.wm-tb{font-weight:700;font-size:1.15rem;letter-spacing:.01em}
 .brands-note{font-size:.76rem;color:var(--ink-3);margin:14px 0 0}
 .footer a{color:#fff;text-decoration:none}
 .footer a:hover{text-decoration:underline}
@@ -206,6 +213,8 @@ details p{padding:0 22px 18px;margin:0}
 }
 @media (max-width:600px){
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .brands li{min-width:0;flex:1 1 40%;height:60px;padding:0 12px}
+  .wm-ny{font-size:.92rem}
   .hero-media .hero-card{margin:-50px 10px 0}
   .header-cta{display:none}
   .menu-btn{margin-left:auto}
