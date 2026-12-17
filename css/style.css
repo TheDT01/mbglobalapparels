@@ -136,7 +136,7 @@ details p{padding:0 22px 18px;margin:0}
 
 /* Contact */
 .contact-list{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.contact-list li{display:grid;grid-template-columns:80px 1fr;gap:12px;color:var(--ink-2)}
+.contact-list li{display:grid;grid-template-columns:100px 1fr;gap:12px;color:var(--ink-2)}
 .contact-list span{font-weight:600;color:var(--ink)}
 .contact-list a{color:var(--accent-dark);font-weight:600}
 .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 12px 40px rgba(15,27,45,.07)}
@@ -156,6 +156,20 @@ details p{padding:0 22px 18px;margin:0}
 .footer .small{margin-left:auto;font-size:.84rem}
 .brand-light{color:#fff}
 
+/* Experience */
+.experience{background:#fff}
+.exp-grid{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:center}
+.exp-years{background:var(--accent);color:#fff;border-radius:16px;padding:40px 28px;text-align:center}
+.exp-years strong{display:block;font-size:4.5rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.exp-years span{display:block;margin-top:10px;font-weight:600;font-size:1.05rem}
+.brands-label{font-size:.85rem;font-weight:600;color:var(--ink);margin:24px 0 12px}
+.brands{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.brands li{border:1px solid var(--line);border-radius:8px;padding:12px 20px;font-weight:800;font-size:1.05rem;letter-spacing:.02em;color:var(--ink);background:var(--bg-alt)}
+.brands-note{font-size:.76rem;color:var(--ink-3);margin:14px 0 0}
+.footer a{color:#fff;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer p{line-height:1.7}
+
 /* Responsive */
 @media (max-width:1040px){
   .steps{grid-template-columns:repeat(3,1fr);row-gap:30px}
@@ -167,7 +181,9 @@ details p{padding:0 22px 18px;margin:0}
   .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
   .menu-btn{display:block;margin-left:8px}
   .header-cta{margin-left:auto}
-  .hero-grid,.split{grid-template-columns:1fr;gap:40px}
+  .hero-grid,.split,.exp-grid{grid-template-columns:1fr;gap:40px}
+  .exp-years{display:flex;align-items:baseline;gap:14px;text-align:left;padding:24px 28px}
+  .exp-years strong{font-size:3rem}
   .band-grid{grid-template-columns:1fr 1fr}
   .grid-3{grid-template-columns:1fr 1fr}
   .section{padding:68px 0}
